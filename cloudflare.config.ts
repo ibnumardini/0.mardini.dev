@@ -5,6 +5,7 @@ export default defineConfig({
     name: "0-mardini-dev",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-18",
+    domains: ["0.mardini.dev"],
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",
