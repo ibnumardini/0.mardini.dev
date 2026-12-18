@@ -106,9 +106,10 @@ Every UI, copy, layout, and code-comment task **must** load the matching `antisl
 11. **Every decision has a written reason** (R-31): document one-line reasons for palette, typography, layout, and motion choices before delivery.
 12. **Verify before delivery** (R-35): run production build (`bun run build`), test both themes and mobile/desktop breakpoints, and verify every interactive element with zero console errors.
 
-### Code Comments (ASD-STE100 + `antislop-code`)
+### Code Comments & Commits (ASD-STE100 + `antislop-code`)
 - Write code comments in **ASD-STE100** style: max 20 words per sentence, active voice, imperative for instructions, one term per concept, and pronouns only with an obvious referent.
 - Comment only the *why* the code cannot show (remove generic AI-slop comments per `antislop-code`).
+- **No AI attribution:** never add `Co-authored-by` AI trailers, "Generated with ...", or any AI tool attribution in git commits, code comments, or site copy.
 
 ---
 
