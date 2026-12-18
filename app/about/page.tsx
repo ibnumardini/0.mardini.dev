@@ -84,7 +84,7 @@ export default function AboutPage() {
               key={group.category}
               className="squircle rounded-[24px] bg-(--bg-muted) p-5"
             >
-              <h3 className="font-code text-xs uppercase tracking-wider text-(--accent-text)">
+              <h3 className="text-sm font-semibold text-(--accent-text)">
                 {group.category}
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-(--ink-secondary)">

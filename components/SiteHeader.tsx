@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { profile } from "@/data/profile";
 import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from "@/components/Icons";
 
@@ -19,6 +19,8 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [theme, setTheme] = useState<Theme>("dark");
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
@@ -31,11 +33,17 @@ export function SiteHeader() {
 
   useEffect(() => {
     if (!drawerOpen) return;
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    closeButtonRef.current?.focus();
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setDrawerOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      previousFocusRef.current?.focus();
+    };
   }, [drawerOpen]);
 
   function toggleTheme() {
@@ -85,7 +93,7 @@ export function SiteHeader() {
                   key={link.href}
                   href={link.href}
                   aria-current={active ? "page" : undefined}
-                  className={`inline-flex min-h-9 items-center rounded-full px-4 text-sm font-medium transition-colors duration-200 ${
+                  className={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium transition-colors duration-200 ${
                     active
                       ? "bg-(--bg-hover) text-(--ink-primary)"
                       : "text-(--ink-secondary) hover:text-(--ink-primary)"
@@ -136,10 +144,11 @@ export function SiteHeader() {
             className="squircle w-full max-w-[21.5rem] rounded-[32px] bg-(--bg-canvas) p-6"
           >
             <div className="flex items-center justify-between">
-              <span className="font-code text-xs uppercase tracking-wider text-(--ink-tertiary)">
-                Navigation
+              <span className="text-sm font-medium text-(--ink-secondary)">
+                Menu
               </span>
               <button
+                ref={closeButtonRef}
                 type="button"
                 onClick={() => setDrawerOpen(false)}
                 aria-label="Close menu"

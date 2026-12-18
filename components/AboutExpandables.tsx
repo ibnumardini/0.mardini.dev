@@ -54,7 +54,7 @@ export function ExperienceSection({
                 </h3>
               )}
               {group.positions.length > 1 && (
-                <span className="rounded-full bg-(--bg-card) px-3 py-1 font-code text-[11px] text-(--ink-tertiary)">
+                <span className="rounded-lg bg-(--bg-card) px-3 py-1 font-code text-[11px] text-(--ink-tertiary)">
                   {group.positions.length} roles
                 </span>
               )}
@@ -148,7 +148,7 @@ export function CertificationsSection({
                 href={cert.credentialUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-10 w-fit items-center gap-1.5 text-xs font-medium text-(--accent-text) hover:underline"
+                className="inline-flex min-h-11 w-fit items-center gap-1.5 text-xs font-medium text-(--accent-text) hover:underline"
               >
                 <span>View credential</span>
                 <ArrowUpRightIcon size={14} />

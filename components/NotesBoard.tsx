@@ -121,14 +121,9 @@ export function NotesBoard({ notes }: { notes: Note[] }) {
       className="squircle relative min-h-72 cursor-grab touch-none overflow-hidden rounded-[32px] bg-(--bg-muted) px-5 py-10 active:cursor-grabbing sm:px-8 sm:py-12 [&:fullscreen]:flex [&:fullscreen]:flex-col [&:fullscreen]:justify-center [&:fullscreen]:rounded-none"
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <p className="font-code text-xs uppercase tracking-wider text-(--ink-tertiary)">
-            Interactive pinboard
-          </p>
-          <h2 id="board-title" className="type-section mt-1 text-(--ink-primary) select-none">
-            Notes to Self
-          </h2>
-        </div>
+        <h2 id="board-title" className="type-section text-(--ink-primary) select-none">
+          Notes to Self
+        </h2>
 
         <div className="relative z-20 flex items-center gap-2">
           <button
@@ -181,9 +176,9 @@ export function NotesBoard({ notes }: { notes: Note[] }) {
                     onClick={() => copyNote(note.text, index)}
                     aria-label={isCopied ? "Copied note" : `Copy ${note.category} note`}
                     title={isCopied ? "Copied" : "Copy note"}
-                    className="inline-flex size-7 items-center justify-center rounded-full bg-(--bg-canvas)/40 text-(--ink-primary) transition-colors hover:bg-(--bg-canvas)/70"
+                    className="-my-2 -mr-2 inline-flex size-11 items-center justify-center rounded-full text-(--ink-primary) transition-colors hover:bg-(--bg-canvas)/50"
                   >
-                    {isCopied ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
+                    {isCopied ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
                   </button>
                 </div>
               </div>

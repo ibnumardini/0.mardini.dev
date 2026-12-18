@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { profile } from "@/data/profile";
 import { CloseIcon, PhotoIcon, SendIcon, SocialIcon } from "@/components/Icons";
 
@@ -9,6 +9,8 @@ export function SiteFooter() {
   const [message, setMessage] = useState("");
   const [statusMessage, setStatusMessage] = useState("");
   const [daisyOpen, setDaisyOpen] = useState(false);
+  const daisyCloseRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   const contactEmail =
     profile.socials.find((social) => social.label === "Email")?.url ??
@@ -16,11 +18,17 @@ export function SiteFooter() {
 
   useEffect(() => {
     if (!daisyOpen) return;
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    daisyCloseRef.current?.focus();
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setDaisyOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      previousFocusRef.current?.focus();
+    };
   }, [daisyOpen]);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -46,10 +54,7 @@ export function SiteFooter() {
       >
         <div className="grid gap-8 md:grid-cols-12 md:items-start">
           <div className="md:col-span-5">
-            <p className="font-code text-xs uppercase tracking-wider text-(--ink-tertiary)">
-              Contact
-            </p>
-            <h2 id="ping-heading" className="type-section mt-2 text-(--ink-primary)">
+            <h2 id="ping-heading" className="type-section text-(--ink-primary)">
               Ping Me
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-(--ink-secondary) sm:text-base">
@@ -136,14 +141,14 @@ export function SiteFooter() {
           />
           <div className="absolute inset-0 flex flex-col justify-between p-5 sm:flex-row sm:items-end sm:justify-between sm:p-7">
             <div className="max-w-md">
-              <p className="font-code text-[11px] uppercase tracking-wider text-[#cef0f2]">
+              <p className="font-code text-xs text-[#cef0f2]">
                 Field note
               </p>
               <p className="font-editorial mt-1 text-2xl leading-tight tracking-[-0.02em] text-[#f1f5f7] sm:text-3xl">
                 Daisies don&apos;t need to stand out alone.
               </p>
             </div>
-            <span className="inline-flex h-10 w-fit items-center gap-2 rounded-full bg-[#071417]/75 px-4 text-xs font-medium text-[#f1f5f7] backdrop-blur-xs transition-colors duration-200 group-hover:bg-[#cef0f2] group-hover:text-[#071a1e]">
+            <span className="inline-flex h-11 w-fit items-center gap-2 rounded-full bg-[#071417]/75 px-4 text-xs font-medium text-[#f1f5f7] backdrop-blur-xs transition-colors duration-200 group-hover:bg-[#cef0f2] group-hover:text-[#071a1e]">
               <PhotoIcon size={14} />
               <span>Read note</span>
             </span>
@@ -186,10 +191,11 @@ export function SiteFooter() {
             className="squircle w-full max-w-lg rounded-[32px] bg-(--bg-canvas) p-6"
           >
             <div className="mb-4 flex items-center justify-between gap-4">
-              <span className="font-code text-xs uppercase tracking-wider text-(--accent-text)">
+              <span className="font-code text-xs text-(--accent-text)">
                 Field note
               </span>
               <button
+                ref={daisyCloseRef}
                 type="button"
                 onClick={() => setDaisyOpen(false)}
                 aria-label="Close daisy dialog"

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Project, ProjectImage } from "@/data/profile";
 import {
   ArrowUpRightIcon,
@@ -43,7 +43,7 @@ export function ProjectCard({
                 onClick={() =>
                   onSelectType(activeType === project.type ? "" : project.type)
                 }
-                className={`min-h-8 rounded-full px-3 font-code text-[11px] transition-colors ${
+                className={`min-h-11 rounded-xl px-3 font-code text-[11px] transition-colors ${
                   activeType === project.type
                     ? "bg-(--accent-solid) text-(--accent-solid-ink)"
                     : "bg-(--bg-card) text-(--ink-secondary) hover:bg-(--bg-frost) hover:text-(--ink-primary)"
@@ -52,7 +52,7 @@ export function ProjectCard({
                 {project.type}
               </button>
             ) : (
-              <span className="rounded-full bg-(--bg-card) px-3 py-1 font-code text-[11px] text-(--ink-secondary)">
+              <span className="rounded-lg bg-(--bg-card) px-3 py-1 font-code text-[11px] text-(--ink-secondary)">
                 {project.type}
               </span>
             )}
@@ -143,6 +143,16 @@ function GalleryLightbox({
 }) {
   const current = images[activeIndex];
   const hasMultiple = images.length > 1;
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    closeButtonRef.current?.focus();
+    return () => {
+      previousFocusRef.current?.focus();
+    };
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -182,6 +192,7 @@ function GalleryLightbox({
             </p>
           </div>
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={onClose}
             aria-label="Close gallery"

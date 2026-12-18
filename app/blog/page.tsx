@@ -14,9 +14,6 @@ export default function BlogPage() {
   return (
     <div className="space-y-8">
       <header className="space-y-3">
-        <p className="font-code text-xs uppercase tracking-wider text-(--ink-tertiary)">
-          Writing
-        </p>
         <h1 className="type-section text-(--ink-primary)">Blog</h1>
         <p className="max-w-2xl text-sm leading-relaxed text-(--ink-secondary) sm:text-base">
           Notes on back-end engineering, small tools I build, and everyday development workflows.

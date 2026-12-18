@@ -29,7 +29,7 @@ export function BlogFilterView({ posts }: { posts: BlogPost[] }) {
           type="button"
           aria-pressed={language === ""}
           onClick={() => setLanguage("")}
-          className={`min-h-11 rounded-full px-4 text-xs font-medium transition-colors ${
+          className={`min-h-11 rounded-xl px-4 text-xs font-medium transition-colors ${
             language === ""
               ? "bg-(--accent-solid) text-(--accent-solid-ink)"
               : "bg-(--bg-muted) text-(--ink-secondary) hover:bg-(--bg-hover) hover:text-(--ink-primary)"
@@ -46,7 +46,7 @@ export function BlogFilterView({ posts }: { posts: BlogPost[] }) {
               type="button"
               aria-pressed={active}
               onClick={() => setLanguage(active ? "" : lang)}
-              className={`min-h-11 rounded-full px-4 text-xs font-medium transition-colors ${
+              className={`min-h-11 rounded-xl px-4 text-xs font-medium transition-colors ${
                 active
                   ? "bg-(--accent-solid) text-(--accent-solid-ink)"
                   : "bg-(--bg-muted) text-(--ink-secondary) hover:bg-(--bg-hover) hover:text-(--ink-primary)"
@@ -83,7 +83,7 @@ export function BlogFilterView({ posts }: { posts: BlogPost[] }) {
                 <div className="flex flex-wrap items-center gap-2 font-code text-xs text-(--ink-tertiary)">
                   <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
                   <span aria-hidden="true">&middot;</span>
-                  <span className="rounded-full bg-(--bg-card) px-2.5 py-0.5 text-[11px] text-(--ink-secondary)">
+                  <span className="rounded-lg bg-(--bg-card) px-2.5 py-0.5 text-[11px] text-(--ink-secondary)">
                     {blogLanguageLabel(post.language)}
                   </span>
                 </div>

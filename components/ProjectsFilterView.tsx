@@ -23,7 +23,7 @@ export function ProjectsFilterView({ projects }: { projects: Project[] }) {
           type="button"
           aria-pressed={selectedType === ""}
           onClick={() => setSelectedType("")}
-          className={`min-h-11 rounded-full px-4 text-xs font-medium transition-colors ${
+          className={`min-h-11 rounded-xl px-4 text-xs font-medium transition-colors ${
             selectedType === ""
               ? "bg-(--accent-solid) text-(--accent-solid-ink)"
               : "bg-(--bg-muted) text-(--ink-secondary) hover:bg-(--bg-hover) hover:text-(--ink-primary)"
@@ -40,7 +40,7 @@ export function ProjectsFilterView({ projects }: { projects: Project[] }) {
               type="button"
               aria-pressed={active}
               onClick={() => setSelectedType(active ? "" : type)}
-              className={`min-h-11 rounded-full px-4 text-xs font-medium transition-colors ${
+              className={`min-h-11 rounded-xl px-4 text-xs font-medium transition-colors ${
                 active
                   ? "bg-(--accent-solid) text-(--accent-solid-ink)"
                   : "bg-(--bg-muted) text-(--ink-secondary) hover:bg-(--bg-hover) hover:text-(--ink-primary)"

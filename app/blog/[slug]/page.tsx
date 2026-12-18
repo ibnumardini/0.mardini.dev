@@ -61,7 +61,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <div className="flex flex-wrap items-center gap-2 font-code text-xs text-(--ink-tertiary)">
           <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
           <span aria-hidden="true">&middot;</span>
-          <span className="rounded-full bg-(--bg-card) px-2.5 py-0.5 text-[11px] text-(--ink-secondary)">
+          <span className="rounded-lg bg-(--bg-card) px-2.5 py-0.5 text-[11px] text-(--ink-secondary)">
             {blogLanguageLabel(post.language)}
           </span>
         </div>

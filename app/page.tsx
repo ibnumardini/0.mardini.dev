@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  ArrowRightIcon,
   ArrowUpRightIcon,
   DownloadIcon,
   ElsewhereIcon,
@@ -30,7 +29,15 @@ export default function HomePage() {
             width={1600}
             height={900}
             fetchPriority="high"
-            className="h-full w-full -scale-x-100 object-cover object-[80%_75%] opacity-35"
+            className="hero-img-dark h-full w-full -scale-x-100 object-cover object-[80%_75%] opacity-35"
+          />
+          <img
+            src="/images/hero-calm.jpg"
+            alt=""
+            width={1600}
+            height={900}
+            fetchPriority="high"
+            className="hero-img-light h-full w-full -scale-x-100 object-cover object-[80%_75%] opacity-45"
           />
           <div className="absolute inset-0 bg-linear-to-r from-(--bg-muted) via-(--bg-muted)/92 to-(--bg-muted)/55" />
           <div className="absolute inset-0 bg-linear-to-t from-(--bg-muted) via-transparent to-(--bg-muted)/40" />
@@ -56,10 +63,9 @@ export default function HomePage() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/about"
-              className="inline-flex h-12 items-center gap-2.5 rounded-full bg-(--accent-solid) px-7 text-sm font-medium text-(--accent-solid-ink) transition-colors duration-200 hover:bg-(--accent-solid-hover) active:scale-[0.98]"
+              className="inline-flex h-12 items-center rounded-full bg-(--accent-solid) px-7 text-sm font-medium text-(--accent-solid-ink) transition-colors duration-200 hover:bg-(--accent-solid-hover) active:scale-[0.98]"
             >
               <span>About &amp; experience</span>
-              <ArrowRightIcon size={16} />
             </Link>
 
             <a
@@ -93,23 +99,17 @@ export default function HomePage() {
 
       <section aria-labelledby="featured-projects-heading" className="space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="font-code text-xs uppercase tracking-wider text-(--ink-tertiary)">
-              Selected work
-            </p>
-            <h2
-              id="featured-projects-heading"
-              className="type-section mt-1 text-(--ink-primary)"
-            >
-              Featured Projects
-            </h2>
-          </div>
+          <h2
+            id="featured-projects-heading"
+            className="type-section text-(--ink-primary)"
+          >
+            Featured Projects
+          </h2>
           <Link
             href="/projects"
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-(--bg-card) px-5 text-sm font-medium text-(--ink-primary) transition-colors hover:bg-(--bg-hover)"
+            className="inline-flex h-11 items-center rounded-full bg-(--bg-card) px-5 text-sm font-medium text-(--ink-primary) transition-colors hover:bg-(--bg-hover)"
           >
             <span>All projects</span>
-            <ArrowRightIcon size={15} />
           </Link>
         </div>
 
@@ -122,23 +122,17 @@ export default function HomePage() {
 
       <section aria-labelledby="recent-posts-heading" className="space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="font-code text-xs uppercase tracking-wider text-(--ink-tertiary)">
-              Writing
-            </p>
-            <h2
-              id="recent-posts-heading"
-              className="type-section mt-1 text-(--ink-primary)"
-            >
-              Recent Posts
-            </h2>
-          </div>
+          <h2
+            id="recent-posts-heading"
+            className="type-section text-(--ink-primary)"
+          >
+            Recent Posts
+          </h2>
           <Link
             href="/blog"
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-(--bg-card) px-5 text-sm font-medium text-(--ink-primary) transition-colors hover:bg-(--bg-hover)"
+            className="inline-flex h-11 items-center rounded-full bg-(--bg-card) px-5 text-sm font-medium text-(--ink-primary) transition-colors hover:bg-(--bg-hover)"
           >
             <span>All posts</span>
-            <ArrowRightIcon size={15} />
           </Link>
         </div>
 
@@ -153,7 +147,7 @@ export default function HomePage() {
                 <div className="flex flex-wrap items-center gap-2 font-code text-xs text-(--ink-tertiary)">
                   <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
                   <span aria-hidden="true">&middot;</span>
-                  <span className="rounded-full bg-(--bg-card) px-2.5 py-0.5 text-[11px] text-(--ink-secondary)">
+                  <span className="rounded-lg bg-(--bg-card) px-2.5 py-0.5 text-[11px] text-(--ink-secondary)">
                     {blogLanguageLabel(post.language)}
                   </span>
                 </div>
@@ -180,14 +174,9 @@ export default function HomePage() {
       </section>
 
       <section aria-labelledby="elsewhere-heading" className="space-y-6">
-        <div>
-          <p className="font-code text-xs uppercase tracking-wider text-(--ink-tertiary)">
-            Around the web
-          </p>
-          <h2 id="elsewhere-heading" className="type-section mt-1 text-(--ink-primary)">
-            Elsewhere
-          </h2>
-        </div>
+        <h2 id="elsewhere-heading" className="type-section text-(--ink-primary)">
+          Elsewhere
+        </h2>
 
         <div className="grid gap-4 sm:grid-cols-3">
           {profile.elsewhere.map((item) => (
