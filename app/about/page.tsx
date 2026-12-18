@@ -30,7 +30,7 @@ export default function AboutPage() {
 
   return (
     <div className="space-y-16 md:space-y-20">
-      <section className="squircle rounded-[36px] bg-[var(--bg-muted)] p-6 sm:p-10 md:p-12">
+      <section className="squircle rounded-[36px] bg-(--bg-muted) p-6 sm:p-10 md:p-12">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
           <img
             src="/images/avatar.png"
@@ -38,26 +38,26 @@ export default function AboutPage() {
             width={128}
             height={128}
             fetchPriority="high"
-            className="size-24 shrink-0 rounded-[24px] bg-[var(--bg-card)] object-cover sm:size-32"
+            className="size-24 shrink-0 rounded-[24px] bg-(--bg-card) object-cover sm:size-32"
           />
           <div>
-            <p className="font-editorial italic text-2xl leading-none text-[var(--accent-text)]">
+            <p className="font-editorial italic text-2xl leading-none text-(--accent-text)">
               @{profile.username}
             </p>
-            <h1 className="font-editorial mt-2 text-4xl tracking-[-0.03em] text-[var(--ink-primary)] sm:text-5xl">
+            <h1 className="font-editorial mt-2 text-4xl tracking-[-0.03em] text-(--ink-primary) sm:text-5xl">
               {profile.name}
             </h1>
-            <p className="mt-2 text-sm font-medium text-[var(--ink-secondary)] sm:text-base">
+            <p className="mt-2 text-sm font-medium text-(--ink-secondary) sm:text-base">
               {profile.title}
             </p>
-            <p className="mt-2 inline-flex items-center gap-2 font-code text-xs text-[var(--ink-tertiary)]">
+            <p className="mt-2 inline-flex items-center gap-2 font-code text-xs text-(--ink-tertiary)">
               <span>{profile.location}</span>
               <FlagIdIcon className="h-3 w-4 rounded-[2px]" />
             </p>
           </div>
         </div>
 
-        <p className="mt-7 max-w-3xl text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
+        <p className="mt-7 max-w-3xl text-sm leading-relaxed text-(--ink-secondary) sm:text-base">
           {profile.summary}
         </p>
 
@@ -66,7 +66,7 @@ export default function AboutPage() {
             href={profile.cvUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-12 items-center gap-2.5 rounded-full bg-[var(--accent-solid)] px-7 text-sm font-medium text-[var(--accent-solid-ink)] transition-colors hover:bg-[var(--accent-solid-hover)] active:scale-[0.98]"
+            className="inline-flex h-12 items-center gap-2.5 rounded-full bg-(--accent-solid) px-7 text-sm font-medium text-(--accent-solid-ink) transition-colors hover:bg-(--accent-solid-hover) active:scale-[0.98]"
           >
             <PrinterIcon size={16} />
             <span>Download / Print CV</span>
@@ -75,19 +75,19 @@ export default function AboutPage() {
       </section>
 
       <section aria-labelledby="skills-heading" className="space-y-6">
-        <h2 id="skills-heading" className="type-section text-[var(--ink-primary)]">
+        <h2 id="skills-heading" className="type-section text-(--ink-primary)">
           Skills
         </h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {profile.skills.map((group) => (
             <div
               key={group.category}
-              className="squircle rounded-[24px] bg-[var(--bg-muted)] p-5"
+              className="squircle rounded-[24px] bg-(--bg-muted) p-5"
             >
-              <h3 className="font-code text-xs uppercase tracking-wider text-[var(--accent-text)]">
+              <h3 className="font-code text-xs uppercase tracking-wider text-(--accent-text)">
                 {group.category}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              <p className="mt-3 text-sm leading-relaxed text-(--ink-secondary)">
                 {group.items.join(", ")}
               </p>
             </div>
@@ -101,17 +101,17 @@ export default function AboutPage() {
       />
 
       <section aria-labelledby="education-heading" className="space-y-6">
-        <h2 id="education-heading" className="type-section text-[var(--ink-primary)]">
+        <h2 id="education-heading" className="type-section text-(--ink-primary)">
           Education
         </h2>
         <div className="grid gap-4 sm:grid-cols-3">
           {profile.education.map((entry) => (
             <article
               key={entry.institution}
-              className="squircle flex flex-col justify-between gap-3 rounded-[24px] bg-[var(--bg-muted)] p-6"
+              className="squircle flex flex-col justify-between gap-3 rounded-[24px] bg-(--bg-muted) p-6"
             >
               <div>
-                <p className="font-code text-xs text-[var(--ink-tertiary)]">
+                <p className="font-code text-xs text-(--ink-tertiary)">
                   {entry.dates}
                 </p>
                 {entry.institutionUrl ? (
@@ -119,21 +119,21 @@ export default function AboutPage() {
                     href={entry.institutionUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-start gap-1 text-base font-semibold text-[var(--ink-primary)] hover:underline"
+                    className="mt-2 inline-flex items-start gap-1 text-base font-semibold text-(--ink-primary) hover:underline"
                   >
                     <span>{entry.institution}</span>
                     <ArrowUpRightIcon
                       size={15}
-                      className="mt-0.5 shrink-0 text-[var(--ink-tertiary)]"
+                      className="mt-0.5 shrink-0 text-(--ink-tertiary)"
                     />
                   </a>
                 ) : (
-                  <h3 className="mt-2 text-base font-semibold text-[var(--ink-primary)]">
+                  <h3 className="mt-2 text-base font-semibold text-(--ink-primary)">
                     {entry.institution}
                   </h3>
                 )}
               </div>
-              <p className="text-sm text-[var(--ink-secondary)]">{entry.program}</p>
+              <p className="text-sm text-(--ink-secondary)">{entry.program}</p>
             </article>
           ))}
         </div>

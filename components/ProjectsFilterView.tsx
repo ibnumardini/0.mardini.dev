@@ -25,8 +25,8 @@ export function ProjectsFilterView({ projects }: { projects: Project[] }) {
           onClick={() => setSelectedType("")}
           className={`min-h-11 rounded-full px-4 text-xs font-medium transition-colors ${
             selectedType === ""
-              ? "bg-[var(--accent-solid)] text-[var(--accent-solid-ink)]"
-              : "bg-[var(--bg-muted)] text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]"
+              ? "bg-(--accent-solid) text-(--accent-solid-ink)"
+              : "bg-(--bg-muted) text-(--ink-secondary) hover:bg-(--bg-hover) hover:text-(--ink-primary)"
           }`}
         >
           All types ({projects.length})
@@ -42,8 +42,8 @@ export function ProjectsFilterView({ projects }: { projects: Project[] }) {
               onClick={() => setSelectedType(active ? "" : type)}
               className={`min-h-11 rounded-full px-4 text-xs font-medium transition-colors ${
                 active
-                  ? "bg-[var(--accent-solid)] text-[var(--accent-solid-ink)]"
-                  : "bg-[var(--bg-muted)] text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]"
+                  ? "bg-(--accent-solid) text-(--accent-solid-ink)"
+                  : "bg-(--bg-muted) text-(--ink-secondary) hover:bg-(--bg-hover) hover:text-(--ink-primary)"
               }`}
             >
               {type}
@@ -53,14 +53,14 @@ export function ProjectsFilterView({ projects }: { projects: Project[] }) {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="squircle rounded-[28px] bg-[var(--bg-muted)] p-10 text-center">
-          <p className="text-sm text-[var(--ink-secondary)]">
+        <div className="squircle rounded-[28px] bg-(--bg-muted) p-10 text-center">
+          <p className="text-sm text-(--ink-secondary)">
             No projects match the selected filter.
           </p>
           <button
             type="button"
             onClick={() => setSelectedType("")}
-            className="mt-4 inline-flex h-11 items-center rounded-full bg-[var(--bg-card)] px-5 text-xs font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-hover)]"
+            className="mt-4 inline-flex h-11 items-center rounded-full bg-(--bg-card) px-5 text-xs font-medium text-(--ink-primary) hover:bg-(--bg-hover)"
           >
             Reset filter
           </button>

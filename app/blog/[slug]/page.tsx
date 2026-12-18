@@ -51,22 +51,22 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     <article className="mx-auto max-w-3xl">
       <Link
         href="/blog"
-        className="inline-flex h-11 items-center gap-1.5 rounded-full bg-[var(--bg-muted)] px-4 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]"
+        className="inline-flex h-11 items-center gap-1.5 rounded-full bg-(--bg-muted) px-4 text-xs font-medium text-(--ink-secondary) transition-colors hover:bg-(--bg-hover) hover:text-(--ink-primary)"
       >
         <ChevronLeftIcon size={15} />
         <span>Back to blog</span>
       </Link>
 
       <header className="mt-8 space-y-4">
-        <div className="flex flex-wrap items-center gap-2 font-code text-xs text-[var(--ink-tertiary)]">
+        <div className="flex flex-wrap items-center gap-2 font-code text-xs text-(--ink-tertiary)">
           <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
           <span aria-hidden="true">&middot;</span>
-          <span className="rounded-full bg-[var(--bg-card)] px-2.5 py-0.5 text-[11px] text-[var(--ink-secondary)]">
+          <span className="rounded-full bg-(--bg-card) px-2.5 py-0.5 text-[11px] text-(--ink-secondary)">
             {blogLanguageLabel(post.language)}
           </span>
         </div>
 
-        <h1 className="font-editorial text-3xl leading-tight tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl">
+        <h1 className="font-editorial text-3xl leading-tight tracking-[-0.025em] text-(--ink-primary) sm:text-5xl">
           {post.title}
         </h1>
       </header>
@@ -84,13 +84,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           {olderPost ? (
             <Link
               href={`/blog/${olderPost.slug}`}
-              className="squircle group flex flex-col gap-1 rounded-[24px] bg-[var(--bg-muted)] p-5 transition-colors hover:bg-[var(--bg-hover)]"
+              className="squircle group flex flex-col gap-1 rounded-[24px] bg-(--bg-muted) p-5 transition-colors hover:bg-(--bg-hover)"
             >
-              <span className="inline-flex items-center gap-1 font-code text-xs text-[var(--ink-tertiary)]">
+              <span className="inline-flex items-center gap-1 font-code text-xs text-(--ink-tertiary)">
                 <ChevronLeftIcon size={14} />
                 <span>Older post</span>
               </span>
-              <span className="text-sm font-medium text-[var(--ink-primary)] group-hover:underline">
+              <span className="text-sm font-medium text-(--ink-primary) group-hover:underline">
                 {clampTitle(olderPost.title)}
               </span>
             </Link>
@@ -101,13 +101,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           {newerPost && (
             <Link
               href={`/blog/${newerPost.slug}`}
-              className="squircle group flex flex-col items-end gap-1 rounded-[24px] bg-[var(--bg-muted)] p-5 text-right transition-colors hover:bg-[var(--bg-hover)]"
+              className="squircle group flex flex-col items-end gap-1 rounded-[24px] bg-(--bg-muted) p-5 text-right transition-colors hover:bg-(--bg-hover)"
             >
-              <span className="inline-flex items-center gap-1 font-code text-xs text-[var(--ink-tertiary)]">
+              <span className="inline-flex items-center gap-1 font-code text-xs text-(--ink-tertiary)">
                 <span>Newer post</span>
                 <ChevronRightIcon size={14} />
               </span>
-              <span className="text-sm font-medium text-[var(--ink-primary)] group-hover:underline">
+              <span className="text-sm font-medium text-(--ink-primary) group-hover:underline">
                 {clampTitle(newerPost.title)}
               </span>
             </Link>

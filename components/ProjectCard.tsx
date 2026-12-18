@@ -30,10 +30,10 @@ export function ProjectCard({
 
   return (
     <>
-      <article className="squircle group flex flex-col justify-between gap-5 rounded-[28px] bg-[var(--bg-muted)] p-6 transition-colors duration-300 hover:bg-[var(--bg-hover)]">
+      <article className="squircle group flex flex-col justify-between gap-5 rounded-[28px] bg-(--bg-muted) p-6 transition-colors duration-300 hover:bg-(--bg-hover)">
         <div className="space-y-3.5">
           <div className="flex items-center justify-between gap-3">
-            <span className="font-code text-xs text-[var(--ink-tertiary)]">
+            <span className="font-code text-xs text-(--ink-tertiary)">
               {formattedIndex}
             </span>
             {onSelectType ? (
@@ -45,24 +45,24 @@ export function ProjectCard({
                 }
                 className={`min-h-8 rounded-full px-3 font-code text-[11px] transition-colors ${
                   activeType === project.type
-                    ? "bg-[var(--accent-solid)] text-[var(--accent-solid-ink)]"
-                    : "bg-[var(--bg-card)] text-[var(--ink-secondary)] hover:bg-[var(--bg-frost)] hover:text-[var(--ink-primary)]"
+                    ? "bg-(--accent-solid) text-(--accent-solid-ink)"
+                    : "bg-(--bg-card) text-(--ink-secondary) hover:bg-(--bg-frost) hover:text-(--ink-primary)"
                 }`}
               >
                 {project.type}
               </button>
             ) : (
-              <span className="rounded-full bg-[var(--bg-card)] px-3 py-1 font-code text-[11px] text-[var(--ink-secondary)]">
+              <span className="rounded-full bg-(--bg-card) px-3 py-1 font-code text-[11px] text-(--ink-secondary)">
                 {project.type}
               </span>
             )}
           </div>
 
           <div>
-            <h3 className="type-card-title text-[var(--ink-primary)]">
+            <h3 className="type-card-title text-(--ink-primary)">
               {project.title}
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+            <p className="mt-2 text-sm leading-relaxed text-(--ink-secondary)">
               {project.description}
             </p>
           </div>
@@ -71,7 +71,7 @@ export function ProjectCard({
             {project.tags.map((tag) => (
               <li
                 key={tag}
-                className="rounded-lg bg-[var(--bg-card)] px-2.5 py-1 font-code text-[11px] text-[var(--ink-tertiary)]"
+                className="rounded-lg bg-(--bg-card) px-2.5 py-1 font-code text-[11px] text-(--ink-tertiary)"
               >
                 {tag}
               </li>
@@ -84,7 +84,7 @@ export function ProjectCard({
             href={project.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[var(--bg-card)] px-4 text-xs font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-frost)]"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-(--bg-card) px-4 text-xs font-medium text-(--ink-primary) transition-colors hover:bg-(--bg-frost)"
           >
             <GithubIcon size={15} />
             <span>Code</span>
@@ -95,7 +95,7 @@ export function ProjectCard({
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[var(--bg-card)] px-4 text-xs font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-frost)]"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-(--bg-card) px-4 text-xs font-medium text-(--ink-primary) transition-colors hover:bg-(--bg-frost)"
             >
               <span>Live</span>
               <ArrowUpRightIcon size={15} />
@@ -106,7 +106,7 @@ export function ProjectCard({
             <button
               type="button"
               onClick={() => setGalleryIndex(0)}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[var(--bg-frost)] px-4 text-xs font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--accent-solid)] hover:text-[var(--accent-solid-ink)]"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-(--bg-frost) px-4 text-xs font-medium text-(--ink-primary) transition-colors hover:bg-(--accent-solid) hover:text-(--accent-solid-ink)"
             >
               <PhotoIcon size={15} />
               <span>Preview ({images.length})</span>
@@ -169,14 +169,14 @@ function GalleryLightbox({
         role="dialog"
         aria-modal="true"
         aria-label={`${title} screenshot gallery`}
-        className="squircle flex max-h-[90dvh] w-full max-w-4xl flex-col gap-4 rounded-[32px] bg-[var(--bg-canvas)] p-5 sm:p-6"
+        className="squircle flex max-h-[90dvh] w-full max-w-4xl flex-col gap-4 rounded-[32px] bg-(--bg-canvas) p-5 sm:p-6"
       >
         <div className="flex items-center justify-between gap-4">
           <div className="min-w-0">
-            <h4 className="truncate text-base font-semibold text-[var(--ink-primary)]">
+            <h4 className="truncate text-base font-semibold text-(--ink-primary)">
               {title}
             </h4>
-            <p className="font-code text-xs text-[var(--ink-tertiary)]">
+            <p className="font-code text-xs text-(--ink-tertiary)">
               {activeIndex + 1} / {images.length}
               {current.caption ? ` · ${current.caption}` : ""}
             </p>
@@ -185,13 +185,13 @@ function GalleryLightbox({
             type="button"
             onClick={onClose}
             aria-label="Close gallery"
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-[var(--bg-card)] text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-hover)]"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-(--bg-card) text-(--ink-primary) transition-colors hover:bg-(--bg-hover)"
           >
             <CloseIcon size={18} />
           </button>
         </div>
 
-        <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-[20px] bg-[var(--bg-muted)]">
+        <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-[20px] bg-(--bg-muted)">
           <img
             src={current.src}
             alt={current.caption ? `${title} - ${current.caption}` : title}
@@ -208,7 +208,7 @@ function GalleryLightbox({
               onClick={() =>
                 onChangeIndex((activeIndex - 1 + images.length) % images.length)
               }
-              className="inline-flex h-11 items-center gap-1.5 rounded-full bg-[var(--bg-card)] px-4 text-xs font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-hover)]"
+              className="inline-flex h-11 items-center gap-1.5 rounded-full bg-(--bg-card) px-4 text-xs font-medium text-(--ink-primary) transition-colors hover:bg-(--bg-hover)"
             >
               <ChevronLeftIcon size={16} />
               <span>Previous</span>
@@ -216,7 +216,7 @@ function GalleryLightbox({
             <button
               type="button"
               onClick={() => onChangeIndex((activeIndex + 1) % images.length)}
-              className="inline-flex h-11 items-center gap-1.5 rounded-full bg-[var(--bg-card)] px-4 text-xs font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-hover)]"
+              className="inline-flex h-11 items-center gap-1.5 rounded-full bg-(--bg-card) px-4 text-xs font-medium text-(--ink-primary) transition-colors hover:bg-(--bg-hover)"
             >
               <span>Next</span>
               <ChevronRightIcon size={16} />

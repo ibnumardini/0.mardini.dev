@@ -42,17 +42,17 @@ export function SiteFooter() {
     <footer className="site-container pt-14 pb-12 md:pt-20 md:pb-16">
       <section
         aria-labelledby="ping-heading"
-        className="squircle rounded-[32px] bg-[var(--bg-muted)] p-6 sm:p-10 md:p-12"
+        className="squircle rounded-[32px] bg-(--bg-muted) p-6 sm:p-10 md:p-12"
       >
         <div className="grid gap-8 md:grid-cols-12 md:items-start">
           <div className="md:col-span-5">
-            <p className="font-code text-xs uppercase tracking-wider text-[var(--ink-tertiary)]">
+            <p className="font-code text-xs uppercase tracking-wider text-(--ink-tertiary)">
               Contact
             </p>
-            <h2 id="ping-heading" className="type-section mt-2 text-[var(--ink-primary)]">
+            <h2 id="ping-heading" className="type-section mt-2 text-(--ink-primary)">
               Ping Me
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-(--ink-secondary) sm:text-base">
               Questions, collaborations, or just saying hi. I will pong back soon.
             </p>
           </div>
@@ -61,7 +61,7 @@ export function SiteFooter() {
             <div>
               <label
                 htmlFor="contact-name"
-                className="mb-1.5 block text-xs font-medium text-[var(--ink-secondary)]"
+                className="mb-1.5 block text-xs font-medium text-(--ink-secondary)"
               >
                 Your name
               </label>
@@ -74,14 +74,14 @@ export function SiteFooter() {
                 value={name}
                 onChange={(event) => setName(event.target.value)}
                 placeholder="Jane Doe"
-                className="w-full min-h-11 rounded-2xl bg-[var(--bg-card)] px-4 py-3 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-tertiary)] transition-colors hover:bg-[var(--bg-hover)]"
+                className="w-full min-h-11 rounded-2xl bg-(--bg-card) px-4 py-3 text-sm text-(--ink-primary) placeholder:text-(--ink-tertiary) transition-colors hover:bg-(--bg-hover)"
               />
             </div>
 
             <div>
               <label
                 htmlFor="contact-message"
-                className="mb-1.5 block text-xs font-medium text-[var(--ink-secondary)]"
+                className="mb-1.5 block text-xs font-medium text-(--ink-secondary)"
               >
                 Your message
               </label>
@@ -93,20 +93,20 @@ export function SiteFooter() {
                 value={message}
                 onChange={(event) => setMessage(event.target.value)}
                 placeholder="Tell me what you are building or ask a question."
-                className="w-full resize-y rounded-2xl bg-[var(--bg-card)] px-4 py-3 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-tertiary)] transition-colors hover:bg-[var(--bg-hover)]"
+                className="w-full resize-y rounded-2xl bg-(--bg-card) px-4 py-3 text-sm text-(--ink-primary) placeholder:text-(--ink-tertiary) transition-colors hover:bg-(--bg-hover)"
               />
             </div>
 
             <div className="flex flex-wrap items-center gap-4">
               <button
                 type="submit"
-                className="inline-flex h-12 items-center gap-2.5 rounded-full bg-[var(--accent-solid)] px-7 text-sm font-medium text-[var(--accent-solid-ink)] transition-colors duration-200 hover:bg-[var(--accent-solid-hover)] active:scale-[0.98]"
+                className="inline-flex h-12 items-center gap-2.5 rounded-full bg-(--accent-solid) px-7 text-sm font-medium text-(--accent-solid-ink) transition-colors duration-200 hover:bg-(--accent-solid-hover) active:scale-[0.98]"
               >
                 <span>Send via email</span>
                 <SendIcon size={16} />
               </button>
               {statusMessage && (
-                <p role="status" className="text-xs text-[var(--ink-secondary)]">
+                <p role="status" className="text-xs text-(--ink-secondary)">
                   {statusMessage}
                 </p>
               )}
@@ -120,7 +120,7 @@ export function SiteFooter() {
           type="button"
           onClick={() => setDaisyOpen(true)}
           aria-label="Open daisy photo and note"
-          className="group squircle relative block h-36 w-full overflow-hidden rounded-[28px] bg-[var(--bg-muted)] text-left sm:h-44"
+          className="group squircle relative block h-36 w-full overflow-hidden rounded-[28px] bg-(--bg-muted) text-left sm:h-44"
         >
           <img
             src="/images/daisy.jpg"
@@ -132,7 +132,7 @@ export function SiteFooter() {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#071417]/88 via-[#071417]/55 to-[#071417]/20 transition-opacity duration-300 group-hover:from-[#071417]/82"
+            className="absolute inset-0 bg-linear-to-r from-[#071417]/88 via-[#071417]/55 to-[#071417]/20 transition-opacity duration-300 group-hover:from-[#071417]/82"
           />
           <div className="absolute inset-0 flex flex-col justify-between p-5 sm:flex-row sm:items-end sm:justify-between sm:p-7">
             <div className="max-w-md">
@@ -151,7 +151,7 @@ export function SiteFooter() {
         </button>
       </div>
 
-      <div className="mt-10 flex flex-col items-center justify-between gap-4 text-sm text-[var(--ink-tertiary)] sm:flex-row">
+      <div className="mt-10 flex flex-col items-center justify-between gap-4 text-sm text-(--ink-tertiary) sm:flex-row">
         <p>
           &copy; {new Date().getFullYear()} {profile.name} ({profile.username})
         </p>
@@ -164,7 +164,7 @@ export function SiteFooter() {
               rel={social.url.startsWith("mailto:") ? undefined : "noopener noreferrer"}
               aria-label={social.label}
               title={social.label}
-              className="inline-flex size-11 items-center justify-center rounded-full bg-[var(--bg-muted)] text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]"
+              className="inline-flex size-11 items-center justify-center rounded-full bg-(--bg-muted) text-(--ink-secondary) transition-colors hover:bg-(--bg-hover) hover:text-(--ink-primary)"
             >
               <SocialIcon name={social.icon} size={18} />
             </a>
@@ -183,17 +183,17 @@ export function SiteFooter() {
             role="dialog"
             aria-modal="true"
             aria-label="Daisy note"
-            className="squircle w-full max-w-lg rounded-[32px] bg-[var(--bg-canvas)] p-6"
+            className="squircle w-full max-w-lg rounded-[32px] bg-(--bg-canvas) p-6"
           >
             <div className="mb-4 flex items-center justify-between gap-4">
-              <span className="font-code text-xs uppercase tracking-wider text-[var(--accent-text)]">
+              <span className="font-code text-xs uppercase tracking-wider text-(--accent-text)">
                 Field note
               </span>
               <button
                 type="button"
                 onClick={() => setDaisyOpen(false)}
                 aria-label="Close daisy dialog"
-                className="inline-flex size-11 items-center justify-center rounded-full bg-[var(--bg-card)] text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-hover)]"
+                className="inline-flex size-11 items-center justify-center rounded-full bg-(--bg-card) text-(--ink-primary) transition-colors hover:bg-(--bg-hover)"
               >
                 <CloseIcon size={18} />
               </button>
@@ -205,10 +205,10 @@ export function SiteFooter() {
               height={533}
               className="w-full rounded-[20px] object-cover"
             />
-            <p className="font-editorial mt-5 text-center text-xl leading-snug text-[var(--ink-primary)] sm:text-2xl">
+            <p className="font-editorial mt-5 text-center text-xl leading-snug text-(--ink-primary) sm:text-2xl">
               Daisies don&apos;t need to stand out alone.
             </p>
-            <p className="mt-2 text-center text-sm leading-relaxed text-[var(--ink-secondary)]">
+            <p className="mt-2 text-center text-sm leading-relaxed text-(--ink-secondary)">
               In their lush little clusters, they complement one another and create a small world
               full of joy.
             </p>

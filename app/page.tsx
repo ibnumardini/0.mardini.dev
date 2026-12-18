@@ -21,7 +21,7 @@ export default function HomePage() {
     <div className="space-y-16 md:space-y-24">
       <section
         aria-label="Introduction"
-        className="squircle relative overflow-hidden rounded-[36px] bg-[var(--bg-muted)] px-6 py-12 sm:px-10 sm:py-16 md:rounded-[44px] md:px-14 md:py-20"
+        className="squircle relative overflow-hidden rounded-[36px] bg-(--bg-muted) px-6 py-12 sm:px-10 sm:py-16 md:rounded-[44px] md:px-14 md:py-20"
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <img
@@ -32,20 +32,20 @@ export default function HomePage() {
             fetchPriority="high"
             className="h-full w-full -scale-x-100 object-cover object-[80%_75%] opacity-35"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[var(--bg-muted)] via-[var(--bg-muted)]/92 to-[var(--bg-muted)]/55" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-muted)] via-transparent to-[var(--bg-muted)]/40" />
+          <div className="absolute inset-0 bg-linear-to-r from-(--bg-muted) via-(--bg-muted)/92 to-(--bg-muted)/55" />
+          <div className="absolute inset-0 bg-linear-to-t from-(--bg-muted) via-transparent to-(--bg-muted)/40" />
         </div>
 
         <div className="relative z-10 max-w-2xl">
           <WibHeroStatus />
 
-          <p className="mt-6 text-base leading-relaxed text-pretty text-[var(--ink-secondary)] sm:text-lg md:text-xl">
+          <p className="mt-6 text-base leading-relaxed text-pretty text-(--ink-secondary) sm:text-lg md:text-xl">
             I&apos;m{" "}
-            <strong className="font-semibold text-[var(--ink-primary)]">
+            <strong className="font-semibold text-(--ink-primary)">
               {profile.name}
             </strong>{" "}
             (aka.{" "}
-            <span className="font-editorial italic text-[1.22em] leading-none text-[var(--accent-text)]">
+            <span className="font-editorial italic text-[1.22em] leading-none text-(--accent-text)">
               {profile.username}
             </span>
             ), a software engineer from Yogyakarta, Indonesia{" "}
@@ -56,7 +56,7 @@ export default function HomePage() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/about"
-              className="inline-flex h-12 items-center gap-2.5 rounded-full bg-[var(--accent-solid)] px-7 text-sm font-medium text-[var(--accent-solid-ink)] transition-colors duration-200 hover:bg-[var(--accent-solid-hover)] active:scale-[0.98]"
+              className="inline-flex h-12 items-center gap-2.5 rounded-full bg-(--accent-solid) px-7 text-sm font-medium text-(--accent-solid-ink) transition-colors duration-200 hover:bg-(--accent-solid-hover) active:scale-[0.98]"
             >
               <span>About &amp; experience</span>
               <ArrowRightIcon size={16} />
@@ -66,7 +66,7 @@ export default function HomePage() {
               href={profile.cvUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-[var(--bg-card)] px-7 text-sm font-medium text-[var(--ink-primary)] transition-colors duration-200 hover:bg-[var(--bg-hover)] active:scale-[0.98]"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-(--bg-card) px-7 text-sm font-medium text-(--ink-primary) transition-colors duration-200 hover:bg-(--bg-hover) active:scale-[0.98]"
             >
               <DownloadIcon size={16} />
               <span>Download CV</span>
@@ -82,7 +82,7 @@ export default function HomePage() {
                 rel={social.url.startsWith("mailto:") ? undefined : "noopener noreferrer"}
                 aria-label={social.label}
                 title={social.label}
-                className="inline-flex size-11 items-center justify-center rounded-full bg-[var(--bg-card)] text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]"
+                className="inline-flex size-11 items-center justify-center rounded-full bg-(--bg-card) text-(--ink-secondary) transition-colors hover:bg-(--bg-hover) hover:text-(--ink-primary)"
               >
                 <SocialIcon name={social.icon} size={18} />
               </a>
@@ -94,19 +94,19 @@ export default function HomePage() {
       <section aria-labelledby="featured-projects-heading" className="space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="font-code text-xs uppercase tracking-wider text-[var(--ink-tertiary)]">
+            <p className="font-code text-xs uppercase tracking-wider text-(--ink-tertiary)">
               Selected work
             </p>
             <h2
               id="featured-projects-heading"
-              className="type-section mt-1 text-[var(--ink-primary)]"
+              className="type-section mt-1 text-(--ink-primary)"
             >
               Featured Projects
             </h2>
           </div>
           <Link
             href="/projects"
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-[var(--bg-card)] px-5 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-hover)]"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-(--bg-card) px-5 text-sm font-medium text-(--ink-primary) transition-colors hover:bg-(--bg-hover)"
           >
             <span>All projects</span>
             <ArrowRightIcon size={15} />
@@ -123,19 +123,19 @@ export default function HomePage() {
       <section aria-labelledby="recent-posts-heading" className="space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="font-code text-xs uppercase tracking-wider text-[var(--ink-tertiary)]">
+            <p className="font-code text-xs uppercase tracking-wider text-(--ink-tertiary)">
               Writing
             </p>
             <h2
               id="recent-posts-heading"
-              className="type-section mt-1 text-[var(--ink-primary)]"
+              className="type-section mt-1 text-(--ink-primary)"
             >
               Recent Posts
             </h2>
           </div>
           <Link
             href="/blog"
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-[var(--bg-card)] px-5 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-hover)]"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-(--bg-card) px-5 text-sm font-medium text-(--ink-primary) transition-colors hover:bg-(--bg-hover)"
           >
             <span>All posts</span>
             <ArrowRightIcon size={15} />
@@ -147,20 +147,20 @@ export default function HomePage() {
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="squircle group flex flex-col justify-between gap-4 rounded-[28px] bg-[var(--bg-muted)] p-6 transition-colors duration-300 hover:bg-[var(--bg-hover)] sm:flex-row sm:items-center"
+              className="squircle group flex flex-col justify-between gap-4 rounded-[28px] bg-(--bg-muted) p-6 transition-colors duration-300 hover:bg-(--bg-hover) sm:flex-row sm:items-center"
             >
               <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2 font-code text-xs text-[var(--ink-tertiary)]">
+                <div className="flex flex-wrap items-center gap-2 font-code text-xs text-(--ink-tertiary)">
                   <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
                   <span aria-hidden="true">&middot;</span>
-                  <span className="rounded-full bg-[var(--bg-card)] px-2.5 py-0.5 text-[11px] text-[var(--ink-secondary)]">
+                  <span className="rounded-full bg-(--bg-card) px-2.5 py-0.5 text-[11px] text-(--ink-secondary)">
                     {blogLanguageLabel(post.language)}
                   </span>
                 </div>
-                <h3 className="type-card-title mt-2 text-[var(--ink-primary)] group-hover:underline">
+                <h3 className="type-card-title mt-2 text-(--ink-primary) group-hover:underline">
                   {post.title}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                <p className="mt-1.5 text-sm leading-relaxed text-(--ink-secondary)">
                   {post.description}
                 </p>
               </div>
@@ -171,7 +171,7 @@ export default function HomePage() {
                   width={220}
                   height={138}
                   loading="lazy"
-                  className="aspect-[16/10] w-full shrink-0 rounded-2xl object-cover sm:w-44"
+                  className="aspect-16/10 w-full shrink-0 rounded-2xl object-cover sm:w-44"
                 />
               )}
             </Link>
@@ -181,10 +181,10 @@ export default function HomePage() {
 
       <section aria-labelledby="elsewhere-heading" className="space-y-6">
         <div>
-          <p className="font-code text-xs uppercase tracking-wider text-[var(--ink-tertiary)]">
+          <p className="font-code text-xs uppercase tracking-wider text-(--ink-tertiary)">
             Around the web
           </p>
-          <h2 id="elsewhere-heading" className="type-section mt-1 text-[var(--ink-primary)]">
+          <h2 id="elsewhere-heading" className="type-section mt-1 text-(--ink-primary)">
             Elsewhere
           </h2>
         </div>
@@ -196,10 +196,10 @@ export default function HomePage() {
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="squircle group flex flex-col justify-between gap-4 rounded-[28px] bg-[var(--bg-muted)] p-6 transition-colors duration-300 hover:bg-[var(--bg-hover)]"
+              className="squircle group flex flex-col justify-between gap-4 rounded-[28px] bg-(--bg-muted) p-6 transition-colors duration-300 hover:bg-(--bg-hover)"
             >
-              <div className="flex items-center justify-between text-[var(--ink-tertiary)]">
-                <span className="inline-flex size-10 items-center justify-center rounded-full bg-[var(--bg-card)] text-[var(--ink-primary)]">
+              <div className="flex items-center justify-between text-(--ink-tertiary)">
+                <span className="inline-flex size-10 items-center justify-center rounded-full bg-(--bg-card) text-(--ink-primary)">
                   <ElsewhereIcon name={item.icon} size={18} />
                 </span>
                 <ArrowUpRightIcon
@@ -208,10 +208,10 @@ export default function HomePage() {
                 />
               </div>
               <div>
-                <h3 className="type-card-title text-[var(--ink-primary)] group-hover:underline">
+                <h3 className="type-card-title text-(--ink-primary) group-hover:underline">
                   {item.title}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                <p className="mt-1.5 text-sm leading-relaxed text-(--ink-secondary)">
                   {item.description}
                 </p>
               </div>

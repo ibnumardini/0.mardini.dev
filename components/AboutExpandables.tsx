@@ -23,9 +23,9 @@ export function ExperienceSection({
   return (
     <section aria-labelledby="experience-heading" className="space-y-6">
       <div className="flex items-baseline justify-between gap-4">
-        <h2 id="experience-heading" className="type-section text-[var(--ink-primary)]">
+        <h2 id="experience-heading" className="type-section text-(--ink-primary)">
           Experiences{" "}
-          <span className="font-code text-base text-[var(--ink-tertiary)]">
+          <span className="font-code text-base text-(--ink-tertiary)">
             ({totalRoles})
           </span>
         </h2>
@@ -35,7 +35,7 @@ export function ExperienceSection({
         {visibleGroups.map((group) => (
           <article
             key={group.company}
-            className="squircle rounded-[28px] bg-[var(--bg-muted)] p-6 sm:p-7"
+            className="squircle rounded-[28px] bg-(--bg-muted) p-6 sm:p-7"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               {group.companyUrl ? (
@@ -43,18 +43,18 @@ export function ExperienceSection({
                   href={group.companyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-lg font-semibold text-[var(--ink-primary)] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-lg font-semibold text-(--ink-primary) hover:underline"
                 >
                   <span>{group.company}</span>
-                  <ArrowUpRightIcon size={16} className="text-[var(--ink-tertiary)]" />
+                  <ArrowUpRightIcon size={16} className="text-(--ink-tertiary)" />
                 </a>
               ) : (
-                <h3 className="text-lg font-semibold text-[var(--ink-primary)]">
+                <h3 className="text-lg font-semibold text-(--ink-primary)">
                   {group.company}
                 </h3>
               )}
               {group.positions.length > 1 && (
-                <span className="rounded-full bg-[var(--bg-card)] px-3 py-1 font-code text-[11px] text-[var(--ink-tertiary)]">
+                <span className="rounded-full bg-(--bg-card) px-3 py-1 font-code text-[11px] text-(--ink-tertiary)">
                   {group.positions.length} roles
                 </span>
               )}
@@ -66,19 +66,19 @@ export function ExperienceSection({
                   key={`${pos.role}-${pos.dates}`}
                   className={
                     group.positions.length > 1
-                      ? "rounded-2xl bg-[var(--bg-card)] p-4 sm:p-5"
+                      ? "rounded-2xl bg-(--bg-card) p-4 sm:p-5"
                       : ""
                   }
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h4 className="text-sm font-semibold text-[var(--ink-primary)] sm:text-base">
+                    <h4 className="text-sm font-semibold text-(--ink-primary) sm:text-base">
                       {pos.role}
                     </h4>
-                    <span className="font-code text-xs text-[var(--ink-tertiary)]">
+                    <span className="font-code text-xs text-(--ink-tertiary)">
                       {pos.dates}
                     </span>
                   </div>
-                  <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-(--ink-secondary)">
                     {pos.bullets.map((bullet) => (
                       <li key={bullet}>{bullet}</li>
                     ))}
@@ -96,7 +96,7 @@ export function ExperienceSection({
             type="button"
             onClick={() => setExpanded((prev) => !prev)}
             aria-expanded={expanded}
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-[var(--bg-card)] px-6 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-hover)]"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-(--bg-card) px-6 text-sm font-medium text-(--ink-primary) transition-colors hover:bg-(--bg-hover)"
           >
             <span>{expanded ? "Show fewer roles" : "Show all experiences"}</span>
             <ChevronDownIcon
@@ -121,9 +121,9 @@ export function CertificationsSection({
 
   return (
     <section aria-labelledby="certifications-heading" className="space-y-6">
-      <h2 id="certifications-heading" className="type-section text-[var(--ink-primary)]">
+      <h2 id="certifications-heading" className="type-section text-(--ink-primary)">
         Certifications{" "}
-        <span className="font-code text-base text-[var(--ink-tertiary)]">
+        <span className="font-code text-base text-(--ink-tertiary)">
           ({certifications.length})
         </span>
       </h2>
@@ -132,14 +132,14 @@ export function CertificationsSection({
         {visibleCerts.map((cert) => (
           <article
             key={`${cert.name}-${cert.year}`}
-            className="squircle flex flex-col justify-between gap-3 rounded-[24px] bg-[var(--bg-muted)] p-5 transition-colors hover:bg-[var(--bg-hover)]"
+            className="squircle flex flex-col justify-between gap-3 rounded-[24px] bg-(--bg-muted) p-5 transition-colors hover:bg-(--bg-hover)"
           >
             <div>
-              <div className="flex items-center justify-between gap-2 font-code text-xs text-[var(--ink-tertiary)]">
+              <div className="flex items-center justify-between gap-2 font-code text-xs text-(--ink-tertiary)">
                 <span>{cert.issuer}</span>
                 <span>{cert.year}</span>
               </div>
-              <h3 className="mt-2 text-sm font-semibold leading-snug text-[var(--ink-primary)] sm:text-base">
+              <h3 className="mt-2 text-sm font-semibold leading-snug text-(--ink-primary) sm:text-base">
                 {cert.name}
               </h3>
             </div>
@@ -148,7 +148,7 @@ export function CertificationsSection({
                 href={cert.credentialUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-10 w-fit items-center gap-1.5 text-xs font-medium text-[var(--accent-text)] hover:underline"
+                className="inline-flex min-h-10 w-fit items-center gap-1.5 text-xs font-medium text-(--accent-text) hover:underline"
               >
                 <span>View credential</span>
                 <ArrowUpRightIcon size={14} />
@@ -164,7 +164,7 @@ export function CertificationsSection({
             type="button"
             onClick={() => setExpanded((prev) => !prev)}
             aria-expanded={expanded}
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-[var(--bg-card)] px-6 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-hover)]"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-(--bg-card) px-6 text-sm font-medium text-(--ink-primary) transition-colors hover:bg-(--bg-hover)"
           >
             <span>
               {expanded

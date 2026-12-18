@@ -21,7 +21,7 @@ export function BackToTop() {
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Back to top"
       title="Back to top"
-      className="fixed right-5 bottom-5 z-40 inline-flex size-12 items-center justify-center rounded-full bg-[var(--bg-card)] text-[var(--ink-primary)] transition-colors duration-200 hover:bg-[var(--bg-hover)] active:scale-[0.96]"
+      className="fixed right-5 bottom-5 z-40 inline-flex size-12 items-center justify-center rounded-full bg-(--bg-card) text-(--ink-primary) transition-colors duration-200 hover:bg-(--bg-hover) active:scale-[0.96]"
     >
       <ArrowUpIcon size={18} />
     </button>

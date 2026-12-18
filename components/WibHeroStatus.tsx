@@ -58,11 +58,11 @@ export function WibHeroStatus() {
 
   return (
     <>
-      <p className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full bg-[var(--bg-card)] px-3.5 py-1.5 font-code text-xs text-[var(--ink-secondary)]">
+      <p className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full bg-(--bg-card) px-3.5 py-1.5 font-code text-xs text-(--ink-secondary)">
         <span
           aria-hidden="true"
           className={`inline-block size-2 shrink-0 rounded-full ${
-            status.awake ? "bg-emerald-400" : "bg-[var(--ink-tertiary)]"
+            status.awake ? "bg-emerald-400" : "bg-(--ink-tertiary)"
           }`}
         />
         <span>{status.time}</span>
@@ -70,7 +70,7 @@ export function WibHeroStatus() {
         <span>Right now I&apos;m {status.label}</span>
       </p>
 
-      <h1 className="type-hero mt-6 text-[var(--ink-primary)]">
+      <h1 className="type-hero mt-6 text-(--ink-primary)">
         <span>{greeting}</span>{" "}
         <span className="animate-wave" aria-hidden="true">
           👋🏼

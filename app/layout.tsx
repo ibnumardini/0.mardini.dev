@@ -80,7 +80,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-[var(--accent-solid)] focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-[var(--accent-solid-ink)]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-(--accent-solid) focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-(--accent-solid-ink)"
         >
           Skip to content
         </a>

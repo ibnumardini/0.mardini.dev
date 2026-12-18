@@ -16,9 +16,9 @@ interface Position {
 }
 
 const categoryColors: Record<NoteCategory, string> = {
-  quote: "bg-[var(--note-quote-bg)]",
-  snippet: "bg-[var(--note-snippet-bg)]",
-  config: "bg-[var(--note-config-bg)]",
+  quote: "bg-(--note-quote-bg)",
+  snippet: "bg-(--note-snippet-bg)",
+  config: "bg-(--note-config-bg)",
 };
 
 const rotations = [-2, 1.5, -1, 2];
@@ -118,14 +118,14 @@ export function NotesBoard({ notes }: { notes: Note[] }) {
       ref={boardRef}
       aria-labelledby="board-title"
       onPointerDown={startBoardPan}
-      className="squircle relative min-h-72 cursor-grab touch-none overflow-hidden rounded-[32px] bg-[var(--bg-muted)] px-5 py-10 active:cursor-grabbing sm:px-8 sm:py-12 [&:fullscreen]:flex [&:fullscreen]:flex-col [&:fullscreen]:justify-center [&:fullscreen]:rounded-none"
+      className="squircle relative min-h-72 cursor-grab touch-none overflow-hidden rounded-[32px] bg-(--bg-muted) px-5 py-10 active:cursor-grabbing sm:px-8 sm:py-12 [&:fullscreen]:flex [&:fullscreen]:flex-col [&:fullscreen]:justify-center [&:fullscreen]:rounded-none"
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="font-code text-xs uppercase tracking-wider text-[var(--ink-tertiary)]">
+          <p className="font-code text-xs uppercase tracking-wider text-(--ink-tertiary)">
             Interactive pinboard
           </p>
-          <h2 id="board-title" className="type-section mt-1 text-[var(--ink-primary)] select-none">
+          <h2 id="board-title" className="type-section mt-1 text-(--ink-primary) select-none">
             Notes to Self
           </h2>
         </div>
@@ -136,7 +136,7 @@ export function NotesBoard({ notes }: { notes: Note[] }) {
             onClick={resetAll}
             aria-label="Reset note positions"
             title="Reset note positions"
-            className="inline-flex size-11 items-center justify-center rounded-full bg-[var(--bg-card)] text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-hover)]"
+            className="inline-flex size-11 items-center justify-center rounded-full bg-(--bg-card) text-(--ink-primary) transition-colors hover:bg-(--bg-hover)"
           >
             <RestoreIcon size={17} />
           </button>
@@ -145,7 +145,7 @@ export function NotesBoard({ notes }: { notes: Note[] }) {
             onClick={toggleFullscreen}
             aria-label="Toggle fullscreen board"
             title="Toggle fullscreen board"
-            className="inline-flex size-11 items-center justify-center rounded-full bg-[var(--bg-card)] text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-hover)]"
+            className="inline-flex size-11 items-center justify-center rounded-full bg-(--bg-card) text-(--ink-primary) transition-colors hover:bg-(--bg-hover)"
           >
             <MaximizeIcon size={17} />
           </button>
@@ -170,9 +170,9 @@ export function NotesBoard({ notes }: { notes: Note[] }) {
                 transform: `translate(${pos.x}px, ${pos.y}px) rotate(${rotations[index % rotations.length]}deg)`,
                 zIndex: pos.z,
               }}
-              className={`${categoryColors[note.category]} relative w-full max-w-64 cursor-grab touch-none rounded-2xl p-4 font-code text-xs text-[var(--ink-primary)] select-none active:cursor-grabbing`}
+              className={`${categoryColors[note.category]} relative w-full max-w-64 cursor-grab touch-none rounded-2xl p-4 font-code text-xs text-(--ink-primary) select-none active:cursor-grabbing`}
             >
-              <div className="mb-2 flex items-center justify-between gap-3 text-[11px] text-[var(--ink-tertiary)]">
+              <div className="mb-2 flex items-center justify-between gap-3 text-[11px] text-(--ink-tertiary)">
                 <span>#{String(index + 1).padStart(2, "0")}</span>
                 <div className="flex items-center gap-2">
                   <span>{note.category}</span>
@@ -181,7 +181,7 @@ export function NotesBoard({ notes }: { notes: Note[] }) {
                     onClick={() => copyNote(note.text, index)}
                     aria-label={isCopied ? "Copied note" : `Copy ${note.category} note`}
                     title={isCopied ? "Copied" : "Copy note"}
-                    className="inline-flex size-7 items-center justify-center rounded-full bg-[var(--bg-canvas)]/40 text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-canvas)]/70"
+                    className="inline-flex size-7 items-center justify-center rounded-full bg-(--bg-canvas)/40 text-(--ink-primary) transition-colors hover:bg-(--bg-canvas)/70"
                   >
                     {isCopied ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
                   </button>
