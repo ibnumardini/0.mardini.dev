@@ -61,13 +61,19 @@ export interface Note {
   text: string;
 }
 
-const yearsOfExperience = Math.max(1, new Date().getFullYear() - 2019 - 1);
+// Cloudflare Workers freezes Date at epoch 0 during module init; compute lazily with a floor.
+function getYearsOfExperience(): number {
+  const year = Math.max(2026, new Date().getFullYear());
+  return year - 2019 - 1;
+}
 
 export const profile = {
   name: "Muhammad Fatkurozi",
   username: "ibnumardini",
   title: "Software Engineer | Full-stack Developer | Back-end Specialist",
-  summary: `Software Engineer with ${yearsOfExperience}+ years of experience specializing in high-scale REST APIs, distributed systems, and modern back-end stacks (Go, TypeScript, Laravel). Experienced in leading back-end teams, optimizing infrastructure, and delivering reliable production systems.`,
+  get summary(): string {
+    return `Software Engineer with ${getYearsOfExperience()}+ years of experience specializing in high-scale REST APIs, distributed systems, and modern back-end stacks (Go, TypeScript, Laravel). Experienced in leading back-end teams, optimizing infrastructure, and delivering reliable production systems.`;
+  },
   location: "Yogyakarta, Indonesia",
   cvUrl:
     "https://docs.google.com/document/d/10jEKHz9dVOidL-HIlIyVba3p2lmTQHJpcHN6k5EHW34/export?format=pdf",
